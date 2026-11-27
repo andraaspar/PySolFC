@@ -82,7 +82,7 @@ jobs:
         open('setup.iss', 'w', encoding='utf-8').write('\n'.join(lines))
         PY
         grep -n "vcredist" setup.iss && exit 1 || true
-        "$ISCC" /Q setup.iss
+        MSYS_NO_PATHCONV=1 "$ISCC" /Q setup.iss
         mv dist/pysol/PySolFC_*_setup.exe PySolFC_hu_setup.exe
     - name: Upload the installer
       uses: actions/upload-artifact@v7
