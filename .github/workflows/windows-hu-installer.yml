@@ -1,0 +1,83 @@
+name: Windows installer (Hungarian)
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ hungarian-windows ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install Pillow attrs configobj pygame-ce pyinstaller \
+          pysol-cards random2 setuptools ttkthemes accessible-output2
+    - name: Generate the Hungarian help pages
+      run: |
+        set -euo pipefail
+        cd html-src
+        PYTHONPATH=.. python gen-html-hu.py
+        cp -r images html-hu/
+        cd ..
+        rm -rf data/html
+        mv html-src/html-hu data/html
+        test -f data/html/rules/acesup.html
+    - name: Build the executable
+      run: |
+        set -euo pipefail
+        pyinstaller pysol.py --windowed --icon=data/pysol.ico \
+          --runtime-hook=.github/hu-build/lang_hu_hook.py
+        python setup.py install_data -d dist/pysol
+        test -f dist/pysol/locale/hu/LC_MESSAGES/pysol.mo
+    - name: Add minimal cardsets, music and the solver
+      run: |
+        set -euo pipefail
+        curl -fsSL -o cardsets.tar.xz "https://sourceforge.net/projects/pysolfc/files/PySolFC-Cardsets/minimal/PySolFC-Cardsets--Minimal-3.1.0.tar.xz/download"
+        7z x cardsets.tar.xz -so | 7z x -si -ttar > /dev/null
+        mv PySolFC-Cardsets--Minimal-3.1.0/cardset-* dist/pysol/data/
+        curl -fsSL -o music.tar.xz "https://sourceforge.net/projects/pysolfc/files/PySol-Music/PySol-Music-4.50/pysol-music-4.50.tar.xz/download"
+        7z x music.tar.xz -so | 7z x -si -ttar > /dev/null
+        mv pysol-music-4.50/data/music dist/pysol/data/music
+        curl -fsSL -o fc-solve.zip "https://sourceforge.net/projects/fc-solve/files/fc-solve/DO-NOT-USE--fc-solve-for-pysol/fc-solve-for-pysol--v5.20.0.zip/download"
+        7z x fc-solve.zip > /dev/null
+        mv fcs-pysol dist/pysol/freecell-solver
+    - name: Build the installer
+      run: |
+        set -euo pipefail
+        PYTHONPATH=. python scripts/create_iss.py
+        ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+        if [ ! -f "$ISCC" ]; then
+          choco install innosetup -y --no-progress
+        fi
+        if [ -f "/c/Program Files (x86)/Inno Setup 6/Languages/Hungarian.isl" ]; then
+          cat >> setup.iss <<'ISS'
+
+        [Languages]
+        Name: "hu"; MessagesFile: "compiler:Languages\Hungarian.isl"
+        ISS
+        else
+          echo "Hungarian.isl not found; the setup wizard will be in English."
+        fi
+        curl -fsSL -o vcredist_x86.exe "https://download.microsoft.com/download/C/6/D/C6D0FD4E-9E53-4897-9B91-836EBA2AACD3/vcredist_x86.exe"
+        "$ISCC" /Q setup.iss
+        mv dist/pysol/PySolFC_*_setup.exe PySolFC_hu_setup.exe
+    - name: Upload the installer
+      uses: actions/upload-artifact@v7
+      with:
+        name: PySolFC-hu-setup
+        path: PySolFC_hu_setup.exe
