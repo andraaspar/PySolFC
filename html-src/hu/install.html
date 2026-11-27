@@ -1,0 +1,61 @@
+<h1>Telepítés</h1>
+<p>
+A PySolFC szabad és nyílt forráskódú szoftver, amelyet a <a href="license.html">GNU GPL</a> licenc alatt adtak ki. Fut Windowson, Macen, Linuxon, Androidon stb. A legegyszerűbb, ha önálló telepítőt használ; ez a legtöbb támogatott operációs rendszerhez elérhető.
+
+<h2>Windows</h2>
+<p>
+A legújabb Windows-telepítőt a <a href="https://sourceforge.net/projects/pysolfc/files/PySolFC/">SourceForge</a> oldaláról töltheti le. A telepítő tartalmazza az alkalmazást, a Pythont és a PySolFC futtatásához szükséges összes összetevőt. Alap és teljes telepítő is elérhető – a teljes telepítő az alkalmazás mellett a kártyakészletek teljes gyűjteményét és az összes extrát is tartalmazza.
+
+<h2>Linux</h2>
+<p>
+A PySolFC elérhető a <a href="https://flathub.org/apps/details/io.sourceforge.pysolfc.PySolFC">Flathub</a> oldalán (a kártyakészletek teljes gyűjteményével együtt). Linux-disztribúciója is kínálhat saját csomagot, de ezek nem mindig a legfrissebbek. Ezenkívül a SourceForge-ról tarball archívumot is letölthet.
+
+<h2>Mac</h2>
+<p>
+A SourceForge-ról .DMG csomagot tölthet le, és ugyanúgy telepítheti, mint bármely Mac-alkalmazást. A Windows-telepítőhöz hasonlóan itt is van alap és teljes csomag.
+
+<h2>Android</h2>
+<p>
+Androidra az <a href="https://f-droid.org/packages/org.lufebe16.pysolfc/">F-Droid</a> oldaláról telepíthető csomag érhető el.
+
+<h2>Kártyakészletek és egyéb fájlok</h2>
+<p>
+A további kártyakészletek, a zene és a beállítások a <code>~/.PySolFC/</code> (Windowson a <code>%APPDATA%\PySolFC\</code>) mappában vannak, a következő elrendezésben:
+<ul>
+<li><code>cardsets/</code> – kártyakészletek és kártyaképek</li>
+<li><code>music/</code> – háttérzenék</li>
+<li><code>tiles/</code> – asztalháttér-minták</li>
+<li><code>plugins/</code> – <a href="plugins.html">bővítmények</a> – a bővítmények futtatható Python-szkriptek, lásd a biztonsági figyelmeztetést.</li>
+<li>Mappák a mentett játékoknak, a beállításoknak és a statisztikáknak</li>
+</ul>
+<p>
+Az alkalmazás telepítési mappája is tartalmaz mellékelt kártyakészleteket és adatokat; a fenti mappákban a felhasználónkénti tartalom és beállítások vannak.
+<p>
+További tartalmat a SourceForge-ról tölthet le, bár ha teljes Windows/Mac csomagot vagy a Flathub-változatot töltötte le, a teljes gyűjtemény már benne van:
+<ul>
+<li><a href="https://sourceforge.net/projects/pysolfc/files/PySolFC-Cardsets/">Kártyakészletek</a></li>
+<li><a href="https://sourceforge.net/projects/pysolfc/files/PySol-Music/">Zene</a></li>
+</ul>
+
+<h2>Frissítés</h2>
+<p>
+Az új verziókat a PySolFC weboldalán, az online dokumentáció hírek oldalán, valamint a SourceForge, a Flathub és az F-Droid oldalán keresheti. A PySolFC felhasználói mappájában lévő statisztikák, beállítások és felhasználói adatok a frissítések után is megmaradnak.
+
+<h2>Futtatás forráskódból</h2>
+<p>
+A fejlesztők a PySolFC-t forráskódból is futtathatják. Klónozza a <a href="https://github.com/shlomif/PySolFC">GitHub-tárolót</a>, és a Python 3.7+, a Tkinter és a <code>pysol-cards</code> csomag telepítése után futtassa a
+<code>python3 pysol.py</code> parancsot. A részleteket a tároló README fájlja tartalmazza.
+
+<h2>Futtatás parancssorból</h2>
+<p>
+Számos parancssori kapcsoló áll rendelkezésre különleges indítási módokhoz, például <code>pysol.py --game="FreeCell"</code>. A különböző kapcsolók részleteiért futtassa a programot a <code>--help</code> paraméterrel.
+
+<h2>Hibaelhárítás</h2>
+<p>
+Telepítés közben a következő hibák fordulhatnak elő:
+<ul>
+<li>„No cardsets were found.” (Nem található kártyakészlet.) – Telepítse a kártyakészlet-csomagot a fent leírtak szerint.</li>
+<li>Ha egy Linux-disztribúció kártyakészlet-csomagját használja, az nem feltétlenül illik az alkalmazáshoz, ha forráskódból vagy más telepítővel futtatja. Távolítsa el a disztribúció kártyakészlet-csomagját, és telepítse a SourceForge-ról letölthetőt.</li>
+<li>Ha hiányzó kártyakészlet-típusokra figyelmeztető üzenetet kap, frissítse a kártyakészlet-csomagot. Ellenkező esetben bizonyos játékok nem fognak megfelelően működni.</li>
+<li>Lásd még a <a href="faq.html">GYIK</a> oldalt.</li>
+</ul>

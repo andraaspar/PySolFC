@@ -1,0 +1,109 @@
+<h1>Pasziánszvarázsló</h1>
+<p>
+A Pasziánszvarázsló a PySol egyik funkciója, amellyel saját pasziánszokat
+hozhat létre és játszhat. A Pasziánszvarázslóval könnyen készíthet saját
+játékokat, bár lehetőségei némileg korlátozottak. Bonyolultabb játékok
+<a href='plugins.html'>bővítményekkel</a> hozhatók létre.
+<p>
+Vegye figyelembe azt is, hogy a PySol mobilváltozataiban a Pasziánszvarázsló
+nem feltétlenül érhető el.
+<p>
+A Pasziánszvarázsló használatakor a következő beállítások adhatók meg:
+
+<h2>Általános</h2>
+<ul>
+<li><b>Kezdeti beállítás</b> – A kezdeti beállítás automatikusan úgy állítja
+be a Pasziánszvarázsló opcióit, hogy azok megfeleljenek valamelyik
+mintajátéknak.</li>
+<li><b>Név</b> – A létrehozandó játék neve.</li>
+<li><b>Nehézség</b> – Hogy a játék inkább szerencsén vagy ügyességen múlik-e.
+Ez magát a játékot nem befolyásolja, de a PySol ez alapján sorolja be, és
+a rendezésnél is segít.</li>
+<li><b>Paklik száma</b> – A használt paklik száma.</li>
+<li><b>Elrendezés</b> – A halmok fizikai elrendezése. Ez pusztán esztétikai,
+a játékmenetet nem befolyásolja.</li>
+</ul>
+
+<h2>Talon</h2>
+<ul>
+<li><b>Típus</b> – Ez határozza meg, mikor és hogyan osztjuk a lapokat a
+talonból. A lapok kioszthatók mind a játék elején, a dobott lapok halmára,
+a tartalékokra vagy az alapokra, illetve a tablóra, akár a szokásos módon,
+akár Pók-stílusban (nem lehet osztani a talonból, ha van üres oszlop), akár
+Válóok-stílusban (üres tablóoszlopba nem osztunk).</li>
+<li><b>Újraosztások száma</b> – Hányszor oszthat újra a játékos. Minden
+újraosztáskor azok a halmok, amelyekre a talon lapjai kerültek, új talonná
+egyesülnek.</li>
+<li><b>A dobott lapokra osztott lapok száma</b> – Ha a talonból a dobott
+lapok halmára osztunk, ez adja meg, hány lapot osztunk egyszerre.</li>
+<li><b>Egylapos dobott lapok</b> – Hogy egyszerre csak egy lap lehet-e a
+dobott lapok halmán. Ha be van jelölve, a dobott lapok halmán lévő lapot
+ki kell játszania, mielőtt újabbat oszthatna.</li>
+<li><b>Keverés újraosztáskor</b> – Hogy újraosztáskor meg kell-e keverni a
+paklit.</li>
+</ul>
+
+<h2>Alapok</h2>
+<ul>
+<li><b>Típus</b> – Ez határozza meg, mely lapok tehetők az alapokra. Az
+alapokra azonos színben, azonos (piros/fekete) színben, váltakozó
+(piros/fekete) színben, bármely más színben, színtől függetlenül érték
+szerint, vagy Pók-stílusban (a kész sorozatok egyben kerülnek az alapokra)
+lehet építeni.</li>
+<li><b>Alaplap</b> – Milyen értékkel kezdődnek az alapok – ásszal, királlyal
+vagy bármilyen lappal.</li>
+<li><b>Irány</b> – Hogy az alapokra felfelé vagy lefelé kell-e építeni.</li>
+<li><b>Mozgatás</b> – Hogy az alapok legfelső lapja visszavehető-e.</li>
+<li><b>Az első lap határozza meg az alaplapokat</b> – Ha az alaplap
+„bármilyen”, ez adja meg, hogy mind a négy alapnak ugyanazzal az értékkel
+kell-e kezdődnie – miután az első lap az alapokra került, a többi alapnak
+is ugyanezzel a kezdőértékkel kell indulnia.</li>
+</ul>
+
+<h2>Tabló</h2>
+<ul>
+<li><b>Tablóoszlopok száma</b> – Hány tablóoszlop van.</li>
+<li><b>Típus</b> – Ez határozza meg, hogyan lehet építeni – azonos színben,
+váltakozó (piros/fekete) színben, azonos (piros/fekete) színben, színtől
+függetlenül érték szerint, bármely más színben, felfelé vagy lefelé,
+Pók-stílusban (színtől függetlenül lehet építeni, de egyben csak a
+színbeállításnak megfelelő sorozatok mozgathatók), Yukon-stílusban (a lapok
+sorrendtől függetlenül mozgathatók), vagy a tablón egyáltalán nem lehet
+építeni.</li>
+<li><b>Alaplap</b> – Milyen lap tehető üres tablóoszlopba.</li>
+<li><b>Irány</b> – Hogy a tablóoszlopokra felfelé vagy lefelé kell-e
+építeni.</li>
+<li><b>Mozgatás</b> – Hogy a sorozatok egyben mozgathatók-e, vagy a lapok
+csak egyesével.</li>
+<li><b>Körbefordulás</b> – Hogy megengedett-e a körbefordulás a királytól az
+ászra, illetve az ásztól a királyra.</li>
+<li><b>„Szuperlépés” használata</b> – Ha a sorozatok egyébként nem
+mozgathatók egyben, a „szuperlépés” mégis lehetővé teszi, ha van elég üres
+halom vagy tartalék ahhoz, hogy a lépést a szokásos módon is végre lehessen
+hajtani.</li>
+</ul>
+
+<h2>Tartalékok</h2>
+<ul>
+<li><b>Tartalékok száma</b> – Hány tartalék van.</li>
+<li><b>Elfogadott lapok max. száma</b> – Hány lapot tehet az egyes
+tartalékokba.</li>
+</ul>
+
+<h2>Kezdő osztás</h2>
+<ul>
+<li><b>Típus</b> – Hogyan osztjuk a lapokat a tablóra. Téglalap alakú
+osztásnál a lapok viszonylag egyenletesen oszlanak el, háromszög alakúnál
+minden oszlop eggyel több lapot kap, mint az előző, piramis alakúnál pedig
+hasonlóan, de a középső után minden oszlopban eggyel kevesebb lap van, mint
+az előzőben.</li>
+<li><b>A tablóoszlopra lefordítva osztott lapok száma</b> – Hány lapot
+osztunk képpel lefelé az egyes oszlopokba. A tablóoszlopok legfelső lapja
+mindig képpel felfelé fekszik.</li>
+<li><b>A tartalékra osztott lapok száma</b> – Hány lapot osztunk képpel
+felfelé az egyes tartalékokba.</li>
+<li><b>Osztott lapok max. száma</b> – Legfeljebb hány lapot oszthatunk a
+talonból a játék elején.</li>
+<li><b>Az első lapok osztása az alapokra</b> – Hogy a játék elején az első
+lapok az alapokra kerülnek-e.</li>
+</ul>

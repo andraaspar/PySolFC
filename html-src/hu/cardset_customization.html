@@ -1,0 +1,179 @@
+<h1>Útmutató kártyakészletek testreszabásához</h1>
+      <h2>Kártyakészlet létrehozása</h2>
+          <p>Kártyakészletet a legegyszerűbben úgy hozhat létre, hogy a kártyakészletek mappájában lemásol
+          egy meglévő, azonos típusú kártyakészlet-mappát. Minden kártyakészlet működéséhez több fájl szükséges.
+          <ul>
+          <li>Minden laphoz egy kép – ezeknek azonos formátumúnak és azonos méretűnek kell lenniük, a config.txt fájlban megadottak szerint (lásd alább).
+          A fájlok neve például 01s.png legyen a pikk ászhoz. Az első két (vagy több) számjegy az értéket jelöli, az utána következő betű
+          a színt. A francia paklikban, illetve a francia színeket használó paklikban (például Hex A vagy tarokk) a színek betűjele hcds,
+          más paklikban a színek betűrendben következnek. A z betű a jokerek vagy az aduk jele.</li>
+          <li>Egy árnyékolásfájl – például shade.png.</li>
+          <li>Legalább egy hátlapkép, a lent leírt config.txt fájlban megadottak szerint.</li>
+          <li>Egy config.txt fájl, amelynek formátumát alább ismertetjük.</li>
+          <li>Egy szerzői jogi fájl a szerzői jogi információkkal.</li>
+          </ul>
+          <p>A következő fájlok is hozzáadhatók, de nem kötelezők, és csak bizonyos esetekben kerülnek használatra.
+          <ul>
+          <li>Alapképek. A halmok aljának képei. Ezeket csak akkor használja a program, ha az Ön PySol-telepítése nem
+          támogatja a halomaljak előállítását, vagy ha kézzel bekapcsolja őket (jelenleg csak az options.cfg fájl
+          szerkesztésével lehetséges). Hogy mely alapképek kerülnek használatra, az a kártyakészlet típusától függ. Minden
+          alapképnek van egy -n utótagú változata is; ez a negatív alapkép, amelyet a megfelelő beállítás bekapcsolásakor használ a program.</li>
+          <li>Árnyékképek. Ezeket csak akkor használja a program, ha az Ön PySol-telepítése nem támogatja az automatikusan előállított árnyékokat.</li>
+          </ul>
+      <h2>A config.txt sablonja</h2>
+            <pre>PySolFC solitaire cardset;$A;$FMT;$B;$C;$D,$E;$F;$G;$H
+&lt;internal_name&gt;;&lt;cardset_name&gt;
+X Y D
+XOFF YOFF SXOFF SYOFF
+back01.ext
+back01.ext;back02.ext;back03.ext</pre>
+      <h2>1. sor</h2>
+          <p><b>$A:</b> A kártyakészlet verziószáma, amely az első sorban „;” jellel elválasztott mezők
+            számához tartozik (pl. <code>.gif;1;78;8,1016</code> &#8594; <code>$A=4</code>)</p>
+          <p>(<b>FIGYELEM:</b> Mahjongg esetén az $A értéke mindig 6 vagy 7 legyen, és a $F
+            mezőnek is szerepelnie kell a sorban; ilyenkor azonban a <code>$F</code> értékének <code>0</code>-t is megadhat.)</p>
+          <p>(<b>MEGJEGYZÉS:</b> A $D és az $E vesszővel van elválasztva, és egy
+            mezőnek számít.)</p>
+          <p><b>$FMT:</b> A használt képek formátuma – a .gif, .png, .jpg, .ppm és .bmp támogatott</p>
+          <p><b>$B:</b> A kártyakészlet típusa (lásd a típusokat alább)</p>
+          <h3>Kártyakészlet-típusok:</h3>
+            <ul>
+              <li>Francia = 1</li>
+              <li>Hanafuda = 2</li>
+              <li>Tarokk = 3</li>
+              <li>Mahjongg = 4</li>
+              <li>Hex A Deck = 5</li>
+              <li>Mogul gandzsifa = 6</li>
+              <li>Navagraha gandzsifa = 7</li>
+              <li>Dasavatara gandzsifa = 8</li>
+              <li>Csak aduk = 9</li>
+              <li>Párosítós = 10</li>
+              <li>Kirakós = 11</li>
+              <li>Ishido = 12</li>
+            </ul>
+            <p><b>$C:</b> A kártyakészletben lévő lapok száma, általában 42,
+              48, 52, 68, 78, 96 vagy 120</p>
+            <p><b>$D:</b> A kártyakészlet stílusa (ez a mező egy vagy több,
+              vesszővel elválasztott értéket tartalmazhat)</p>
+          <h3>Kártyakészlet-stílusok:</h3>
+            <ul>
+              <li>Absztrakt = 35</li>
+              <li>Felnőtt = 1</li>
+              <li>Állatok = 2</li>
+              <li>Anime = 3</li>
+              <li>Művészet = 4</li>
+              <li>Rajzfilmek = 5</li>
+              <li>Gyerekek = 6</li>
+              <li>Klasszikus megjelenés = 7</li>
+              <li>Gyűjtői = 8</li>
+              <li>Számítógépek = 9</li>
+              <li>Jóslás = 36</li>
+              <li>Motorok = 10</li>
+              <li>Fantasy = 11</li>
+              <li>Négyszínű = 37</li>
+              <li>Gandzsifa = 30</li>
+              <li>Hanafuda = 12</li>
+              <li>Hex A Deck = 29</li>
+              <li>Ünnepek = 13</li>
+              <li>Ishido = 34</li>
+              <li>Mahjongg = 28</li>
+              <li>Párosítós = 32</li>
+              <li>Egyszínű = 38</li>
+              <li>Filmek = 14</li>
+              <li>Mátrix = 31</li>
+              <li>Zene = 15</li>
+              <li>Természet = 16</li>
+              <li>Operációs rendszerek = 17</li>
+              <li>Emberek = 19</li>
+              <li>Helyek = 20</li>
+              <li>Egyszerű = 21</li>
+              <li>Termékek = 22</li>
+              <li>Kirakós = 33</li>
+              <li>Kerek kártyakészletek = 18</li>
+              <li>Sci-fi = 23</li>
+              <li>Sport = 24</li>
+              <li>Tarokk = 27</li>
+              <li>Járművek = 25</li>
+              <li>Videojátékok = 26</li>
+            </ul>
+            <p><b>$E:</b> A kártyakészlet származási helye (országa)</p>
+          <h3>Kártyakészletek származási helye:</h3>
+            <ul>
+              <li>Ausztrália = 1021</li>
+              <li>Ausztria = 1001</li>
+              <li>Belgium = 1019</li>
+              <li>Kanada = 1010</li>
+              <li>Kína = 1011</li>
+              <li>Csehország = 1012</li>
+              <li>Dánia = 1013</li>
+              <li>Anglia = 1003</li>
+              <li>Franciaország = 1004</li>
+              <li>Németország = 1006</li>
+              <li>Nagy-Britannia = 1014</li>
+              <li>Magyarország = 1015</li>
+              <li>India = 1020</li>
+              <li>Olaszország = 1005</li>
+              <li>Japán = 1016</li>
+              <li>Hollandia = 1002</li>
+              <li>Portugália = 1022</li>
+              <li>Oroszország = 1007</li>
+              <li>Spanyolország = 1008</li>
+              <li>Svédország = 1017</li>
+              <li>Svájc = 1009</li>
+              <li>USA = 1018</li>
+            </ul>
+            <p><b>$F:</b> A kártyakészlet készítésének éve (1000 és 2299
+              között)</p>
+            <p><b>$G:</b> A kártyakészlet altípusa. Általában 0 – francia típusú
+              kártyakészleteknél 1, ha vannak jokerek. Kirakós típusú kártyakészleteknél
+              a soronkénti/oszloponkénti elemek száma.</p>
+            <p><b>$H:</b> Hogy a kártyakészlet 3D Mahjongg kártyakészlet-e – 1, ha igen, 0,
+              ha nem. A 7-esnél régebbi verziójú kártyakészletek közül a 6-os verziójúak
+              ezt az értéket 1-nek, a még régebbiek 0-nak tekintik.</p>
+      <h2>2. sor</h2>
+          <p><code>&lt;internal_name&gt;</code>: Egy név, amellyel a PySolFC azonosítja a
+            kártyakészletet (szóközök nélkül)</p>
+          <p>(<b>TIPP:</b> Tehet elé számelőtagot is (pl. 123-cardset-name)
+           )</p>
+          <p><code>&lt;cardset_name&gt;</code>: A kártyakészlet neve, ahogyan a
+            kártyakészlet-kezelőben meg kell jelennie. Az 50 karakternél hosszabb
+            kártyakészletnevek csonkolódnak.</p>
+      <h2>3. sor</h2>
+          <ul>
+            <li><b>X:</b> A lapok szélessége (a kártyakép szélessége)</li>
+            <li><b>Y:</b> A lapok magassága (a kártyakép magassága)</li>
+            <li><b>D:</b> A színmélység (többnyire 8)</li>
+          </ul>
+      <h2>4. sor</h2>
+          <ul>
+            <li><b>XOFF:</b> A lapok vízszintes eltolása</li>
+            <li><b>YOFF:</b> A lapok függőleges eltolása</li>
+            <li><b>SXOFF:</b> A vízszintes árnyék eltolása (többnyire 7)</li>
+            <li><b>SYOFF:</b> A függőleges árnyék eltolása (többnyire 7)</li>
+          </ul>
+      <h2>5. sor</h2>
+          <p><code>back01.ext</code>: Az alapértelmezett hátlapkép neve (ahol az <code>ext</code> a fájlkiterjesztés, pl. <code>png</code> vagy <code>gif</code>.)</p>
+      <h2>6. sor</h2>
+          <p><code>back01.ext;back02.ext;back03.ext;…`</code>: A többi hátlapkép
+            neve, az alapértelmezettet is beleértve.</p>
+      <h2>A dokumentumról:</h2>
+           <p><b>MEGJEGYZÉS:</b> Ez az útmutató hiányos lehet. Ebben a formában,
+            mindenféle garancia nélkül adjuk közre, hogy segítse a játékosokat saját kártyakészleteik testreszabásában.
+            Javaslatait szívesen fogadjuk: <a href="mailto:neelix570@gmail.com">a szerző e-mail-címén</a>,
+            <a href="https://github.com/shlomif/PySolFC/issues">a PySol FC GitHub-hibakövetőjében</a>            vagy
+            <a href="https://sourceforge.net/p/pysolfc/_list/tickets">a PySol FC SourceForge-hibakövetőjében</a>.</p>
+          <p><b>2. MEGJEGYZÉS:</b> A <code>config.txt</code> fájllal azonos mappába tegyen egy <code>COPYRIGHT</code> nevű fájlt is,
+            amely azt a szöveget tartalmazza, amely az <code>Info/Settings</code> (Információ/Beállítások) alatt érhető el.</p>
+        <h3>Licenc:</h3>
+            <p>Ez az útmutató a GNU General Public License 3. vagy későbbi
+              változatának feltételei szerint készült. Változatlanul továbbterjeszthető és/vagy módosítható.</p>
+            <p>Shlomi Fish a dokumentumon végzett módosításait
+              <a href="https://github.com/shlomif/shlomif-computer-settings/blob/master/shlomif-settings/git/commit-messages/cc0-copyright-disclaimer.txt">CC0/közkincs/MIT licenc/GPL feltételek</a> alá helyezi.</p>
+          <h3>Köszönetnyilvánítás:</h3>
+            <p>Köszönet illeti:</p>
+            <ul>
+            <li><a href="mailto:andsa@web.de">Andreas Sauert</a> egyes pontok
+              tisztázásáért</li>
+            <li><a href="https://www.shlomifish.org/">Shlomi Fisht</a> az útmutató
+              néhány javításáért</li>
+            </ul>
