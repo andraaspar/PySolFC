@@ -1,0 +1,78 @@
+<h1>GYIK</h1>
+<h2>Túl lassú az animáció...</h2>
+<p>
+Sajnos a Tcl/Tk eszközkészletből hiányzik a sprite-ok fogalma, ezért
+lapok húzásakor sok (láthatatlan, dupla pufferelt) újrarajzolás
+történik.
+<p>
+A <i>Lapok árnyéka</i>, a <i>Szabályos lépések árnyékolása</i>,
+a mintás asztalháttér és a hang kikapcsolása valamelyest gyorsítja a megjelenítést.
+
+<h2>Furcsán néz ki az asztalháttér</h2>
+<p>
+A mintás asztalhátteret csak valódi színes (true-color) képernyőmódban
+érdemes bekapcsolni – különben a színkeverés (dithering) miatt rosszul
+nézhet ki.
+<p>
+Egyébként saját háttérmintákat is hozzáadhat, ha a képeket a fő
+<i>data/tiles</i> vagy a saját <i>~/.PySolFC/tiles</i> könyvtárába másolja.
+Ezt a programon belül is megteheti, az Asztalháttér ablak Fájl importálása
+lapján.
+
+<h2>A víruskeresőm szerint a Windows-telepítő vírust tartalmaz.</h2>
+<p>
+Kérdezték már tőlünk, hogy egyes víruskeresők – köztük a
+<a href="https://www.virustotal.com/">VirusTotal</a> által használtak is –
+kártevőt találtak a Microsoft Windowsra szánt letöltésekben. Amit tudunk:
+ezeket az <a href="https://en.wikipedia.org/wiki/Free_and_open-source_software">nyílt
+forráskódból</a> az <a href="https://www.appveyor.com/">AppVeyor</a> állítja elő,
+feltöltés előtt a VirusTotal ellenőrzi őket, és akkor tisztának bizonyultak.
+<p>
+Idővel azonban egyre több víruskereső jelöli meg őket kártevőként, ami
+<a href="https://en.wikipedia.org/wiki/False_positives_and_false_negatives">téves
+riasztásnak</a> tűnik. Ezért úgy gondoljuk, hogy a letöltések ennek ellenére
+biztonságosak és kártevőmentesek.
+<p>
+Úgy véljük továbbá, hogy sok kártevőirtó alkalmazás önmagában is ártalmas,
+és mind csak hiányos (nem-)megoldás egy olyan problémára, amely a
+<a href="https://en.wikipedia.org/wiki/Linux#Desktop">Linux</a> és a <a href="https://en.wikipedia.org/wiki/List_of_BSD_operating_systems">BSD operációs rendszerek</a> esetében nem is létezik.
+<p>
+További információ:
+<ol>
+<li><a href="https://sourceforge.net/p/pysolfc/discussion/503709/thread/d841b6a1/">Fórumbeszélgetés</a></li>
+<li><a href="http://linuxmafia.com/~rick/faq/">Vírusok Linuxon</a></li>
+<li><a href="https://www.mail-archive.com/wikimedia-l@lists.wikimedia.org/msg30001.html">Beszélgetés a víruskeresőkről.</a></li>
+</ol>
+
+<h2>Hibaüzenetet kaptam, hogy nincs „formatter” nevű modul.</h2>
+<p>
+Ez a hiba akkor jelentkezik, ha a PySolFC egy régebbi verzióját próbálja
+futtatni Python 3.10 alatt. Ha Python 3.10-et vagy újabbat használ,
+frissítse a PySolFC-t legalább a 2.14.0 verzióra – a régebbi verziók nem
+kompatibilisek a Python 3.10-zel.
+<p>
+Ha a programot a Linux-disztribúciója csomagkezelőjéből telepítette,
+forduljon a disztribúció csomagjainak karbantartóihoz. A legújabb verzió
+mindig letölthető a PySolFC honlapjáról vagy a Flathubról.
+
+<h2>A Pók játékban nem enged több lapot osztani.</h2>
+<p>
+A Pókban nem oszthat újabb lapokat, ha van üres oszlop. Ha nem maradt
+elég lap ahhoz, hogy minden oszlopra jusson egy, a játék elveszett. A játék
+része, hogy előre megtervezze, mikor oszt újabb lapokat, és így elkerülje
+ezt a helyzetet.
+<p>
+Ha e szabály nélküli változatot szeretne, játssza inkább a Pók (könnyített)
+játékot.
+
+<h2>Lesznek valaha többjátékos játékok?</h2>
+<p>
+A PySolFC alapvetően pasziánszjáték. Minden funkciója egyszemélyes
+játékokra épül. A többjátékos játékokhoz alapvetően más funkciók
+kellenének, megvalósításuk nem lenne egyszerű, és túlmenne a program
+eredeti célján.
+<p>
+A többjátékos játékok valószínűleg egy leágazásba (forkba) valók – egy
+külön, a PySolFC-re épülő, de többjátékos játékokra összpontosító
+programba. Jelenleg nincs konkrét terv ilyen program készítésére, mert
+nincs elég érdeklődő fejlesztő.
