@@ -24,12 +24,13 @@ jobs:
         python-version: '3.13'
     - name: Install dependencies
       run: |
+        DIAG_STEP=deps; . .github/hu-build/diag.sh
         python -m pip install --upgrade pip
         python -m pip install Pillow attrs configobj pygame-ce pyinstaller \
           pysol-cards random2 setuptools ttkthemes accessible-output2
     - name: Generate the Hungarian help pages
       run: |
-        set -euo pipefail
+        DIAG_STEP=help; . .github/hu-build/diag.sh
         cd html-src
         PYTHONPATH=.. python gen-html-hu.py
         cp -r images html-hu/
@@ -39,14 +40,14 @@ jobs:
         test -f data/html/rules/acesup.html
     - name: Build the executable
       run: |
-        set -euo pipefail
+        DIAG_STEP=exe; . .github/hu-build/diag.sh
         pyinstaller pysol.py --windowed --icon=data/pysol.ico \
           --runtime-hook=.github/hu-build/lang_hu_hook.py
         python setup.py install_data -d dist/pysol
         test -f dist/pysol/locale/hu/LC_MESSAGES/pysol.mo
     - name: Add minimal cardsets, music and the solver
       run: |
-        set -euo pipefail
+        DIAG_STEP=extras; . .github/hu-build/diag.sh
         curl -fsSL -o cardsets.tar.xz "https://sourceforge.net/projects/pysolfc/files/PySolFC-Cardsets/minimal/PySolFC-Cardsets--Minimal-3.1.0.tar.xz/download"
         7z x cardsets.tar.xz -so | 7z x -si -ttar > /dev/null
         mv PySolFC-Cardsets--Minimal-3.1.0/cardset-* dist/pysol/data/
@@ -58,7 +59,7 @@ jobs:
         mv fcs-pysol dist/pysol/freecell-solver
     - name: Build the installer
       run: |
-        set -euo pipefail
+        DIAG_STEP=installer; . .github/hu-build/diag.sh
         PYTHONPATH=. python scripts/create_iss.py
         ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
         if [ ! -f "$ISCC" ]; then
@@ -73,7 +74,14 @@ jobs:
         else
           echo "Hungarian.isl not found; the setup wizard will be in English."
         fi
-        curl -fsSL -o vcredist_x86.exe "https://download.microsoft.com/download/C/6/D/C6D0FD4E-9E53-4897-9B91-836EBA2AACD3/vcredist_x86.exe"
+        # The MSVC 2010 redistributable is not needed with Python 3.13
+        # (PyInstaller bundles the runtime it uses), so leave it out.
+        python - <<'PY'
+        lines = open('setup.iss', encoding='utf-8').read().split('\n')
+        lines = [l for l in lines if 'vcredist' not in l and l != '[Run]']
+        open('setup.iss', 'w', encoding='utf-8').write('\n'.join(lines))
+        PY
+        grep -n "vcredist" setup.iss && exit 1 || true
         "$ISCC" /Q setup.iss
         mv dist/pysol/PySolFC_*_setup.exe PySolFC_hu_setup.exe
     - name: Upload the installer
